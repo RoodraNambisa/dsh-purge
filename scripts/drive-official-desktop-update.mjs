@@ -31,9 +31,10 @@ if (!match) throw new Error("Missing desktop update coordinator");
 const pkgName = rc === "1" ? "dsh-purge" : "dsh-purge-community";
 const lib = path.join(home, "profiles", "desktop", "node_modules", pkgName, "lib");
 fs.mkdirSync(lib, { recursive: true });
-for (const file of ["official-installer.mjs", "official-installer.ps1", "official-installer-launch.jsw"]) {
-  fs.copyFileSync(new URL("../lib/" + file, import.meta.url), path.join(lib, file));
-}
+// Stage the actual module tree. The update coordinator also validates the
+// unpacked runtime layout before either installer handoff.
+fs.copyFileSync(new URL("../package.json", import.meta.url), path.join(lib, "../package.json"));
+fs.cpSync(new URL("../lib/", import.meta.url), lib, {recursive:true});
 process.env.DSH_HOME = home;
 let quit = false;
 const app = {quit() { quit = true; }};
@@ -55,3 +56,13 @@ Object.assign(owner, {
 });
 const state = await owner.install(version);
 if (!quit || state.phase !== "installing") throw new Error(state.message || "Host did not authorize a normal exit");
+if (process.argv[5] === "late-junction") {
+  // The verified worker has acknowledged the handoff but is still waiting for
+  // this process to exit. Reproduce a layout change during that wait.
+  const cache = path.join(home, "simulated-cache");
+  const link = path.join(resources, "runtime", "purge-qa-late", "dependencies", "pnpm");
+  disk.mkdirSync(cache);
+  disk.writeFileSync(path.join(cache, "sentinel"), "keep");
+  disk.mkdirSync(path.dirname(link), {recursive:true});
+  disk.symlinkSync(cache, link, "junction");
+}

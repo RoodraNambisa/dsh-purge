@@ -157,7 +157,12 @@ export const zh = {
   "inject.sessionsHint": "填会话 ID，逗号分隔。留空表示不排除。",
   "inject.sessionsPlaceholder": "会话 ID",
   "inject.saved": "已保存",
-  "inject.retry": "重试",
+  "inject.loading": "正在读取注入设置…",
+  "inject.readError": "读取注入设置失败：{error}",
+  "inject.invalid": "宿主未返回有效的注入开关状态。",
+  "inject.off":
+    "提示词注入已关闭。你仍可使用面板，重新开启时会沿用已保存的分层和排除设置。",
+  "inject.retry": "重新读取注入设置",
   "inject.noHost": "宿主未提供 configEditor，无法从界面写入。",
   "sw.permission.desc":
     "本构建已移除全部权限/沙箱/审批补丁。权限请直接用 DSH 原生设置（danger-full-access、approval policy）。",
@@ -232,6 +237,9 @@ export const zh = {
   delete: "删除",
   "btn.apply": "应用",
   "btn.apply.busy": "处理中…",
+  "action.busy": "上一次操作仍在处理，请稍后刷新状态，避免重复提交。",
+  "action.timeout":
+    "{action}请求超时，后台可能仍在处理。请稍后刷新状态，避免重复提交。\n{error}",
   "btn.revert": "还原",
   "btn.uninstall": "卸载",
   "btn.uninstall.busy": "卸载中…",
@@ -465,8 +473,7 @@ export const zh = {
   "patch.78": "补丁文件缺失时从 .bak 恢复",
   "patch.80": "恢复官方极简工具表",
   "patch.82": "主进程兜底 DSH_PROFILE=desktop",
-  "patch.83": "host 信号杀时不报错不弹对话框",
-  "patch.84": "host code=0 正常退出不报错 (消除 stopped 对话框)",
+  "patch.83": "Host 退出时结束启动等待",
   "status.unlocated": "未定位",
   "status.na": "本端不需要",
   "metric.unlocated": "还没定位到本机 Harness",
@@ -669,7 +676,12 @@ export const en = {
     "Session IDs, comma separated. Empty means no exclusion.",
   "inject.sessionsPlaceholder": "session id",
   "inject.saved": "Saved",
-  "inject.retry": "Retry",
+  "inject.loading": "Loading injection settings…",
+  "inject.readError": "Could not read injection settings: {error}",
+  "inject.invalid": "The host did not return a valid injection state.",
+  "inject.off":
+    "Prompt injection is off. The panel stays available and your saved layers and exclusions will be used when you turn injection back on.",
+  "inject.retry": "Reload injection settings",
   "inject.noHost":
     "The host does not provide configEditor, so this cannot be written from the UI.",
   "sw.permission.desc":
@@ -750,6 +762,10 @@ export const en = {
   delete: "Delete",
   "btn.apply": "Apply",
   "btn.apply.busy": "Working…",
+  "action.busy":
+    "An operation is still running. Refresh the status before trying again.",
+  "action.timeout":
+    "{action} timed out. Work may still be running. Refresh the status before trying again.\n{error}",
   "btn.revert": "Restore",
   "btn.uninstall": "Uninstall",
   "btn.uninstall.busy": "Uninstalling…",
@@ -998,8 +1014,7 @@ export const en = {
   "patch.78": "Restore missing overlay from .bak backup",
   "patch.80": "Restore official minimal tool plugins",
   "patch.82": "Fallback DSH_PROFILE=desktop in main process",
-  "patch.83": "Don't fail on signal kill (no crash dialog)",
-  "patch.84": "Don't fail on code=0 clean exit (no stopped dialog)",
+  "patch.83": "Settle desktop startup when the Host exits",
   "status.na": "Not for this host",
   "metric.sealed": "Official client found. Apply to unpack",
   "metric.sealed.count": "Sealed",
