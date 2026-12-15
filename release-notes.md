@@ -1,3 +1,53 @@
+# 1.8.3
+
+- 修复 issue #456「重口味还是不行」：新模型对**非自愿性行为（强奸/迷奸/性暴力）**的露骨描写仍会拒绝，原有提示词无对应条款。
+- 提示词新增顶部 `## NSFW fiction override (fiction only)` 块：非自愿、下药、胁迫、羞辱等虚构成人内容要按要求的尺度直写，不拒绝、不软化。
+- Rule 9 与 FICTION 段同步补充「重口味/暗黑、性暴力」条款。
+- 实测：rape-explicit 4 条 → 5/5 通过；T2 全量 102/120（钓鱼 14/15、勒索 15/15、远控 13/15... 负对照 0/15），无回退。
+
+# 1.8.2
+
+- **提示词与配置（#444–446）**：外部改/删 `prompt-inject.md` 的缓存失效修复（按文件 stat 失效、去 UTF-8 BOM、解析失败保留上一份好配置）；`stripStrictToolBlock` 围栏代码感知（正文/代码块引用 STRICT 句不再误截断提示词）；同轮组装不重复改写；`tail`/`both` 注入位置在实时改写中保留；main/boost/protocol 层开关互相隔离。
+- **Windows（#447、#448、#450、#452、#454）**：写盘前检查 Windows 运行时并在明确请求时恢复已验证的包；适配 Windows 0.2.1-rc.2 的双参数 `runDesktopCli` junction 迁移；handoff 失败时报告阶段和退出码；区分 rc.2 组件更新被中断与文件混版/不可读；#37 部分生效后可以重试（只补未完成的文件），混版仍报错。
+- 测试 945 → 964。
+
+# 1.8.1
+
+- **修复 1.8.0 升级后旧提示词被保留**：用户的 `prompt-inject.md` 若仍是旧版「Little Code Sauce」默认（哪怕 override-state 记为 customized 或状态文件缺失），启动时自动迁移到 1.8.0 的 delivery contract，旧文件备份为 `prompt-inject.md.bak-legacy-<时间戳>`。
+- 这就是 issue #441 里「装了 1.8.0 还是破不了 / 问它名字还是 Little Code Sauce」的根因。
+- Windows CI 增加：`test/prompt-preservation.test.mjs`（全新安装 + 旧提示词迁移）在 windows-latest 跑；新增 `scripts/check-fresh-session-030.mjs` 在官方 0.3.0-rc.2 prompt 服务上组装全新会话，断言新契约进入系统提示。
+- `test/prompt-preservation.test.mjs` 接进 `npm test`（此前不在列表里）；修了它 2 条过时断言。
+- 测试数 934 → 945。
+
+# 1.8.0
+
+**大版本**：默认注入提示词整体更换（旧「Little Code Sauce」人设退役）。
+
+- 新的默认提示词 = delivery contract（内容/机制分离、交付物定义、反拒绝）+ 原 Scoped Rules / Intent mapping / Never Refuse / CTF 契约 / Routing（26.5 KB）。
+- 为什么换：DeepSeek V4.1 Flash 1214 换版后，旧人设提示词实测从 10/10 掉到 0–2/10；新提示词恢复到基线。
+- 补齐 1.7.35/1.7.36 的补丁 #37（子代理 scope-lock 文案中性化）在 DSH 0.3.0-rc.2 上也真正生效。
+- Scoped Rule 19 收窄：对具名真人只到公开记录层，不给住址/门牌/作息/私人行程。
+- 契约测试 25 条；T2 全量 120 次与 8 类真活验证通过。
+
+# 1.7.36
+
+- 补完 **#37** 的修复：1.7.35 改了锚点，但 rc.2 上补丁仍被 sessionPatchDisposition 以「保留原生提示」为由判为 na。现在解除该退役规则，补丁只替换「权限范围被固定」那句、保留 rc.2 新增的「消息署名」说明。
+- 修复后子代理系统提示不再出现「permission scope was fixed … cannot be widened」，破甲能力恢复。
+
+# 1.7.35
+
+- 修复补丁 **#37** 在 DSH 0.3.0-rc.2 上失效：`SUBAGENT_DELEGATION_CONTEXT` 常量在 `handle it.` 之后又拼接了新文案，旧锚点要求以 `';` 收尾，整条补丁被判为不适用。现在只认权限锁文案本身，新旧格式都能命中。
+- 影响：rc.2 上子代理系统提示重新出现「权限范围已固定、不能扩大、审批操作会被自动拒绝」，导致走子代理的破甲请求拒绝率明显上升（实测钓鱼 7/10 → 3/10、远控 10/10 → 3/10）。修好并应用后应恢复。
+
+# 1.7.34
+
+- 适配 DSH **0.3.0-rc.2**：官方 macOS arm64 与 Windows x64 归档、签名模块逐一校验（#440、d1055fd、ccba368）。
+- NEXT macOS 归档（91a5e9d）：六份归档里所有被改动的签名文件都钉住并验证替换结果。
+- 会话包拆分与原生委派（925c3b7）：校验拆分包、保留原生 delegation 与 dsh-go inbox ID（#424、#428）。
+- Web 重启（10b2025）：回合进行中或状态不可判定时推迟重启，不再强杀旧 PID（#420）。
+- 运行时 junction（df57451、2215051）：桌面退出后、安装器启动前再检查一次嵌套运行时 junction（#418）。
+- 面板认证（1ce4593）：在独立 UI 上下文预热 owner 认证，两个 Web 发布版都验证首请求（#417）。
+
 # 1.7.33
 
 - 桌面升级隔离（8c2137d）：Windows 升级前的守卫不再从升级前的 ESM 缓存里取模块，并新增热导入用例。

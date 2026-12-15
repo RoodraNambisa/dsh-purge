@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [legacy, control, migrated]
+        mode: [legacy, control, migrated, dual, rc5-control, rc5-live, rc5-backup, rc5-guard]
     runs-on: windows-2025
     timeout-minutes: 15
     steps:

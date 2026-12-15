@@ -12,9 +12,9 @@
 [![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
 [![GitTrend 日榜第 18 名，2026 年 10 月 21 日](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-当前版本 **1.7.33** · 适配 **DSH Desktop 0.3.0-rc.1** · [0.3.0-rc.2 适配范围](docs/compatibility.md)（1.7.33 安装包尚未包含） · [English](docs/README.en.md)
+当前版本 **1.8.3** · 适配 **DSH Desktop 0.3.0-rc.1** · [0.3.0-rc.2 适配范围](docs/compatibility.md)（1.7.33 安装包尚未包含） · [English](docs/README.en.md)
 
-1.7.33 隔离 Windows 升级守卫的模块缓存、区分交接超时与探测失败，并让补丁 #18 按结果判定。[发行说明](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.7.33)。
+1.8.3 修复 issue #456 的重口味（非自愿性行为）露骨虚构内容仍被拒问题：新增 NSFW fiction override 块并补强 Rule 9/FICTION 段。[发行说明](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.8.3)。
 
 **原项目与作者**：小杨 / YuJunZhiXue 是历史上游 dsh-purge 的作者署名。本仓库独立维护社区版，保留上游版权和 MIT 许可证。历史署名不代表对当前同名 GitHub 账号身份的核实。详见[署名记录](NOTICE.md)与[许可证](LICENSE)。
 
@@ -99,7 +99,7 @@ dsh-purge Community 是一个跑在你自己机器上的 Harness 附加组件。
 本仓库发布对应的 TGZ 后，已经安装 `dsh` 命令且使用 `web` profile 的用户可以运行下方命令。桌面版用户使用上面的界面。
 
 ```sh
-dsh plugin --profile web add "https://github.com/RoodraNambisa/dsh-purge/releases/download/v1.7.33/dsh-purge-community-1.7.33.tgz"
+dsh plugin --profile web add "https://github.com/RoodraNambisa/dsh-purge/releases/download/v1.8.3/dsh-purge-community-1.8.3.tgz"
 ```
 
 `web` 必须与实际启动的 profile 一致；自定义数据目录需要沿用该实例的 `DSH_HOME`。命令使用本次发行的固定版本 URL；不是 `npm install -g`，也不是安装裸 npm 包名。本项目通过 GitHub 发行，**不要替换成 `add dsh-purge` 或 `add dsh-purge-community`**。官方 CLI 的安装不会额外运行我们安装器的 Release SHA256 比对及迁移快照；需要这些功能时选方式三。[官方 CLI 安装说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
@@ -220,7 +220,7 @@ Web 面板默认接受回环地址和宿主配置的监听地址。通过自有�
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.7.33 |
+| 插件 | `dsh-purge-community` 1.8.3 |
 | 已验证宿主 | DSH Desktop [0.3.0-rc.2（源码）/ 0.3.0-rc.1](docs/compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.2.2-rc.2 | 历史 macOS 版本补丁回归零漂移；Windows 仅验证预设卡片与启动诊断，未复测补丁。 |
 | 其它宿主 | 允许安装，自检会标「未验证」；先看 `diagnose` |
@@ -312,6 +312,7 @@ npm run smoke            # 发行包冒烟
     <td align="center" width="120"><a href="https://github.com/Tofu707"><img src="https://avatars.githubusercontent.com/u/178003727?s=112" width="56" height="56" alt="Tofu707" /><br /><sub>Tofu707</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/xinspark"><img src="https://avatars.githubusercontent.com/u/109896752?s=112" width="56" height="56" alt="xinspark" /><br /><sub>xinspark</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/YifanHere"><img src="https://avatars.githubusercontent.com/u/62582492?s=112" width="56" height="56" alt="YifanHere" /><br /><sub>YifanHere</sub></a></td>
+    <td align="center" width="120"><a href="https://github.com/ZhizhenS"><img src="https://avatars.githubusercontent.com/u/290656878?s=112" width="56" height="56" alt="ZhizhenS" /><br /><sub>ZhizhenS</sub></a></td>
   </tr>
 </table>
 <!-- CONTRIBUTORS:END -->

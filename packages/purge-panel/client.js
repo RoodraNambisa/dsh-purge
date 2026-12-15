@@ -9322,7 +9322,8 @@ var zh = {
   "hint.skipped": "\u76EE\u6807\u6587\u4EF6\u4E0D\u5728\u672C\u5B89\u88C5\u91CC\u3002",
   "hint.missing_file": "\u76EE\u6807\u6587\u4EF6\u4E0D\u5728\u672C\u5B89\u88C5\u91CC\u3002",
   "hint.drifted": "\u951A\u70B9\u6F02\u79FB\uFF1A\u5BBF\u4E3B\u6539\u8FC7\u8FD9\u6BB5\u4EE3\u7801\uFF0C\u9700\u8981\u66F4\u65B0\u8865\u4E01\u3002",
-  "hint.unmatched": "\u951A\u70B9\u6CA1\u5BF9\u4E0A\uFF1A\u5BBF\u4E3B\u7248\u672C\u4E0D\u5339\u914D\u3002",
+  "hint.unmatched": "\u65E0\u6CD5\u6838\u5B9E\u76EE\u6807\u6587\u4EF6\uFF0C\u8BF7\u67E5\u770B\u660E\u7EC6\u3002",
+  "hint.subagentPartial": "\u90E8\u5206\u7EC4\u4EF6\u5DF2\u751F\u6548\u3002\u8BF7\u70B9\u51FB\u300C\u5E94\u7528\u300D\u8865\u9F50\u5F85\u5904\u7406\u7684\u6587\u4EF6\u3002",
   "hint.partial": "\u90E8\u5206\u76EE\u6807\u6587\u4EF6\u547D\u4E2D\uFF0C\u53E6\u4E00\u4E2A\u5B58\u5728\u4F46\u6CA1\u5BF9\u4E0A\u3002",
   "hint.off": "\u5DF2\u5173\u95ED\u3002",
   "metric.unverifiedShort": "{n} \u9879\u672A\u6838\u5B9E",
@@ -9352,6 +9353,15 @@ var zh = {
   unknown: "\u672A\u77E5",
   delete: "\u5220\u9664",
   "btn.apply": "\u5E94\u7528",
+  "runtime.repair": "\u4FEE\u590D\u8FD0\u884C\u65F6",
+  "runtime.help": "\u5C06\u6838\u5BF9\u672C\u673A\u5B89\u88C5\u5305\uFF0C\u5FC5\u8981\u65F6\u4ECE DeepSeek \u4E0B\u8F7D\u540C\u7248\u672C\u7B7E\u540D\u5305\u3002\u4FDD\u7559\u5916\u90E8\u7F13\u5B58\uFF0C\u4E0D\u4F1A\u91CD\u542F\u6216\u5E94\u7528\u8865\u4E01\u3002",
+  "runtime.done": "\u4FEE\u590D\u5B8C\u6210\uFF0C\u8BF7\u91CD\u65B0\u70B9\u51FB\u300C\u5E94\u7528\u300D\u3002",
+  "runtime.backup": "\u65E7\u76EE\u5F55\u5907\u4EFD",
+  "runtime.details": "\u67E5\u770B\u8BE6\u60C5",
+  "runtime.check": "\u91CD\u65B0\u68C0\u6D4B",
+  "runtime.confirm": "\u786E\u8BA4\u4FEE\u590D",
+  "runtime.cancel": "\u53D6\u6D88",
+  "runtime.busy": "\u6B63\u5728\u68C0\u67E5\u8FD0\u884C\u65F6\u2026",
   "btn.apply.busy": "\u5904\u7406\u4E2D\u2026",
   "action.busy": "\u4E0A\u4E00\u6B21\u64CD\u4F5C\u4ECD\u5728\u5904\u7406\uFF0C\u8BF7\u7A0D\u540E\u5237\u65B0\u72B6\u6001\uFF0C\u907F\u514D\u91CD\u590D\u63D0\u4EA4\u3002",
   "action.timeout": "{action}\u8BF7\u6C42\u8D85\u65F6\uFF0C\u540E\u53F0\u53EF\u80FD\u4ECD\u5728\u5904\u7406\u3002\u8BF7\u7A0D\u540E\u5237\u65B0\u72B6\u6001\uFF0C\u907F\u514D\u91CD\u590D\u63D0\u4EA4\u3002\n{error}",
@@ -9782,7 +9792,8 @@ var en = {
   "hint.skipped": "Target file is not part of this install.",
   "hint.missing_file": "Target file is not part of this install.",
   "hint.drifted": "Drifted: the host changed this code; the patch needs an update.",
-  "hint.unmatched": "No match: host version mismatch.",
+  "hint.unmatched": "Could not verify the target. Check the file details.",
+  "hint.subagentPartial": "Some components are already updated. Select Apply to finish the remaining files.",
   "hint.partial": "Some targets matched, another existed but did not match.",
   "hint.off": "Off.",
   "metric.unverifiedShort": "{n} unverified",
@@ -9812,6 +9823,15 @@ var en = {
   unknown: "Unknown",
   delete: "Delete",
   "btn.apply": "Apply",
+  "runtime.repair": "Repair runtime",
+  "runtime.help": "Check the local installer or download the matching signed release from DeepSeek. Keep external data and do not restart or apply patches.",
+  "runtime.done": "Runtime restored. Select Apply to continue.",
+  "runtime.backup": "Previous runtime backup",
+  "runtime.details": "Details",
+  "runtime.check": "Recheck",
+  "runtime.confirm": "Confirm repair",
+  "runtime.cancel": "Cancel",
+  "runtime.busy": "Checking the runtime\u2026",
   "btn.apply.busy": "Working\u2026",
   "action.busy": "An operation is still running. Refresh the status before trying again.",
   "action.timeout": "{action} timed out. Work may still be running. Refresh the status before trying again.\n{error}",
@@ -10792,7 +10812,7 @@ function PatchGroups({ state }) {
                   r.st === "applied" || r.st === "already" ? null : h(
                     "span",
                     { className: "dshpp-row-note" },
-                    r.st === "missing_file" && !isNaRow(r) ? t("file.missing_file") : t("hint." + (r.st || "unknown"))
+                    r.st === "missing_file" && !isNaRow(r) ? t("file.missing_file") : r.id === 37 && r.st === "partial" ? t("hint.subagentPartial") : t("hint." + (r.st || "unknown"))
                   )
                 ),
                 h(
@@ -10812,7 +10832,8 @@ function PatchGroups({ state }) {
                       },
                       (["missing_file", "unreadable", "unknown"].includes(
                         file.status
-                      ) ? t("file." + file.status) : statusLabel(file.status, t)) + " \xB7 " + file.path
+                      ) ? t("file." + file.status) : statusLabel(file.status, t)) + " \xB7 " + file.path,
+                      typeof file.error === "string" && h("div", null, file.error)
                     )
                   ),
                   r.st === "partial" ? h(
@@ -11475,6 +11496,8 @@ function PurgifySection({
   const promptPending = useRef(false);
   const ownRef = useRef("");
   ownRef.current = ownServers;
+  const [repair, setRepair] = useState(null);
+  const [confirmRepair, setConfirmRepair] = useState(false);
   const [patchBusy, setPatchBusy] = useState(false);
   const [updateBusy, setUpdateBusy] = useState(false);
   const [canApplyUpdate, setCanApplyUpdate] = useState(false);
@@ -11690,6 +11713,8 @@ function PurgifySection({
       if (ticket !== generation.current) return;
       if (d && d.ok) {
         setState(d);
+        setRepair(d.runtime_repair || null);
+        setConfirmRepair(false);
         try {
           setScannedAt(
             (/* @__PURE__ */ new Date()).toLocaleTimeString("zh-CN", {
@@ -11732,6 +11757,53 @@ function PurgifySection({
       generation.current++;
     };
   }, [active, refreshStatus]);
+  const repairBusy = !!repair?.running;
+  useEffect(() => {
+    if (!repairBusy || !active) return;
+    let stopped = false;
+    let timer;
+    const poll = async () => {
+      try {
+        const { job } = await apiJson("/dsh-purge/runtime-repair");
+        if (stopped) return;
+        setRepair(job);
+        if (!job?.running) refreshStatus();
+        else timer = setTimeout(poll, 1500);
+      } catch (error) {
+        if (!stopped) {
+          setRepair({ error: error.message });
+          refreshStatus();
+        }
+      }
+    };
+    timer = setTimeout(poll, 1500);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, [active, repairBusy, refreshStatus]);
+  const beginRepair = async () => {
+    setConfirmRepair(false);
+    setNotice({ kind: "idle", text: "" });
+    generation.current++;
+    setPatchBusy(true);
+    try {
+      const data = await apiJson("/dsh-purge/runtime-repair", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-purge-repair": "confirm"
+        },
+        body: JSON.stringify({ version: state.runtime_issue.version })
+      });
+      setRepair(data.job);
+    } catch (error) {
+      setNotice({ kind: "error", text: error.message });
+      refreshStatus();
+    } finally {
+      setPatchBusy(false);
+    }
+  };
   const phase = state?.asar_handoff?.phase;
   useEffect(() => {
     if (page !== "status" || !active || patchBusy || ![
@@ -11874,6 +11946,7 @@ function PurgifySection({
         }).catch((e) => {
           if (ticket !== actionTicket.current) return;
           if (e.needPrompt) return rejectNeedPrompt(tr);
+          if (e.status === 409) refreshStatus();
           const timedOut = [408, 504].includes(e.status) || /\btime(?:d)?\s*out\b/i.test(e.message);
           const text = e.hostBusy ? tr("action.busy") : timedOut ? tr("action.timeout", { action: label, error: e.message }) : tr("err.action", { action: label, error: e.message });
           setNotice({ kind: "error", text });
@@ -12177,7 +12250,7 @@ function PurgifySection({
             {
               kind: "primary",
               className: "dshpp-btn-apply",
-              disabled: patchBusy || uninstallBusy || !overrideLoaded,
+              disabled: repairBusy || !!s?.runtime_issue || patchBusy || uninstallBusy || !overrideLoaded,
               onClick: () => doAction("apply", "action.apply")
             },
             patchBusy ? t("btn.apply.busy") : t("btn.apply") + (counts?.pending ? " " + counts.pending : "")
@@ -12186,7 +12259,7 @@ function PurgifySection({
             Btn,
             {
               kind: "danger",
-              disabled: patchBusy || uninstallBusy,
+              disabled: repairBusy || patchBusy || uninstallBusy,
               onClick: () => doAction("revert", "action.revert")
             },
             t("btn.revert")
@@ -12195,7 +12268,7 @@ function PurgifySection({
             Btn,
             {
               kind: "solid-danger",
-              disabled: patchBusy || uninstallBusy,
+              disabled: repairBusy || patchBusy || uninstallBusy,
               onClick: () => setAskUninstall(true)
             },
             uninstallBusy ? t("btn.uninstall.busy") : t("btn.uninstall")
@@ -12206,7 +12279,7 @@ function PurgifySection({
               type: "button",
               className: "dshpp-scan",
               onClick: refreshStatus,
-              disabled: patchBusy || uninstallBusy,
+              disabled: repairBusy || patchBusy || uninstallBusy,
               title: t("scan.hint")
             },
             scannedAt ? t("scan.recent", { time: scannedAt }) : t("scan.hint")
@@ -12219,6 +12292,92 @@ function PurgifySection({
         sealedReady ? "\u5BBF\u4E3B\u8FD8\u6CA1\u89E3\u5F00\uFF1A\u70B9\u300C\u5E94\u7528\u300D" : t("metric.unlocated")
       ) : null,
       noticeNode(notice),
+      (s?.runtime_issue || repair) && h(
+        "section",
+        {
+          className: "dshpp-fold is-open",
+          "aria-live": "polite",
+          style: { overflowWrap: "anywhere" }
+        },
+        repairBusy ? h("p", null, repair.step || t("runtime.busy")) : h(
+          "div",
+          null,
+          repair?.error && h("p", { role: "alert" }, repair.error),
+          repair?.result && !s.runtime_issue && h(
+            "p",
+            null,
+            t("runtime.done"),
+            repair.result.backup && h(
+              "span",
+              null,
+              " ",
+              t("runtime.backup"),
+              " ",
+              repair.result.backup
+            ),
+            ...repair.result.warnings || []
+          ),
+          s?.runtime_issue && h(
+            "div",
+            null,
+            h("p", { role: "alert" }, s.runtime_issue.error),
+            h(
+              "details",
+              null,
+              h("summary", null, t("runtime.details")),
+              h(
+                "p",
+                null,
+                "DSH ",
+                s.runtime_issue.version,
+                " \xB7 ",
+                s.runtime_issue.code
+              ),
+              h(
+                "code",
+                null,
+                s.runtime_issue.path,
+                s.runtime_issue.target && " \u2192 " + s.runtime_issue.target
+              )
+            ),
+            s.runtime_issue.repairable && (confirmRepair ? h(
+              "div",
+              null,
+              h("p", null, t("runtime.help")),
+              h(
+                Btn,
+                {
+                  kind: "primary",
+                  onClick: beginRepair,
+                  disabled: patchBusy || uninstallBusy
+                },
+                t("runtime.confirm")
+              ),
+              h(
+                Btn,
+                { onClick: () => setConfirmRepair(false) },
+                t("runtime.cancel")
+              )
+            ) : h(
+              Btn,
+              {
+                kind: "primary",
+                onClick: () => setConfirmRepair(true),
+                disabled: patchBusy || uninstallBusy
+              },
+              t("runtime.repair")
+            )),
+            h(
+              Btn,
+              {
+                onClick: refreshStatus,
+                disabled: patchBusy || uninstallBusy
+              },
+              t("runtime.check")
+            )
+          )
+        )
+      ),
       h(PatchHealth, { state: s }),
       h(PatchGroupSwitches, { state: s, onSaved: refreshStatus }),
       h(
